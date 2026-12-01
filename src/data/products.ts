@@ -58,13 +58,13 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-1',
-        url: 'https://images.pexels.com/photos/8532616/pexels-photo-8532616.jpeg',
+        url: 'https://images.pexels.com/photos/8532616/pexels-photo-8532616.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'White minimal t-shirt front view',
         position: 1
       },
       {
         id: 'img-2',
-        url: 'https://images.pexels.com/photos/8532617/pexels-photo-8532617.jpeg',
+        url: 'https://images.pexels.com/photos/8532617/pexels-photo-8532617.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'White minimal t-shirt back view',
         position: 2
       }
@@ -104,7 +104,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-3',
-        url: 'https://images.pexels.com/photos/8148579/pexels-photo-8148579.jpeg',
+        url: 'https://images.pexels.com/photos/8148579/pexels-photo-8148579.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Black hoodie front view',
         position: 1
       }
@@ -132,7 +132,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-4',
-        url: 'https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg',
+        url: 'https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Slim fit jeans',
         position: 1
       }
@@ -160,7 +160,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-5',
-        url: 'https://images.pexels.com/photos/5864245/pexels-photo-5864245.jpeg',
+        url: 'https://images.pexels.com/photos/5864245/pexels-photo-5864245.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Oversized sweater',
         position: 1
       }
@@ -184,7 +184,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-6',
-        url: 'https://images.pexels.com/photos/1038935/pexels-photo-1038935.jpeg',
+        url: 'https://images.pexels.com/photos/1038935/pexels-photo-1038935.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Brown leather wallet',
         position: 1
       }
@@ -207,7 +207,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-7',
-        url: 'https://images.pexels.com/photos/277390/pexels-photo-277390.jpeg',
+        url: 'https://images.pexels.com/photos/277390/pexels-photo-277390.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Minimalist watch',
         position: 1
       }
@@ -241,7 +241,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-8',
-        url: 'https://images.pexels.com/photos/1124468/pexels-photo-1124468.jpeg',
+        url: 'https://images.pexels.com/photos/1124468/pexels-photo-1124468.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Black wool beanie',
         position: 1
       }
@@ -265,7 +265,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-9',
-        url: 'https://images.pexels.com/photos/1598508/pexels-photo-1598508.jpeg',
+        url: 'https://images.pexels.com/photos/1598508/pexels-photo-1598508.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'White leather sneakers',
         position: 1
       }
@@ -293,7 +293,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-10',
-        url: 'https://images.pexels.com/photos/1619652/pexels-photo-1619652.jpeg',
+        url: 'https://images.pexels.com/photos/1619652/pexels-photo-1619652.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Brown Chelsea boots',
         position: 1
       }
@@ -323,7 +323,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-11',
-        url: 'https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg',
+        url: 'https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Natural canvas tote bag',
         position: 1
       }
@@ -346,7 +346,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-12',
-        url: 'https://images.pexels.com/photos/2905238/pexels-photo-2905238.jpeg',
+        url: 'https://images.pexels.com/photos/2905238/pexels-photo-2905238.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Brown leather backpack',
         position: 1
       }
@@ -390,7 +390,7 @@ export const staticProducts: StaticProduct[] = [
     images: [
       {
         id: 'img-13',
-        url: 'https://images.pexels.com/photos/2081199/pexels-photo-2081199.jpeg',
+        url: 'https://images.pexels.com/photos/2081199/pexels-photo-2081199.jpeg?auto=compress&cs=tinysrgb&w=1400',
         altText: 'Black crossbody bag',
         position: 1
       }

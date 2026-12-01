@@ -15,13 +15,13 @@ export const Footer: React.FC = () => {
               Curated minimal fashion for the modern lifestyle. Quality pieces that last.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-300 hover:text-white transition-colors">
+              <a href="#" aria-label="Instagram" className="inline-block p-1.5 text-gray-300 hover:text-white transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="text-gray-300 hover:text-white transition-colors">
+              <a href="#" aria-label="Facebook" className="inline-block p-1.5 text-gray-300 hover:text-white transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="#" className="text-gray-300 hover:text-white transition-colors">
+              <a href="#" aria-label="Twitter" className="inline-block p-1.5 text-gray-300 hover:text-white transition-colors">
                 <Twitter size={20} />
               </a>
             </div>

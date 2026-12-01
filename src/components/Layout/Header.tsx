@@ -16,10 +16,12 @@ export const Header: React.FC = () => {
   const cartItemsCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+    <header className="sticky -top-9 z-50 bg-white border-b border-gray-200">
+      {/* -top-9 : le bandeau (36px, une ligne) part au scroll, seule la nav reste collée
+          (header collant de 121px = 17% de l'écran mesuré sur téléphone) */}
       {/* Announcement Banner */}
-      <div className="bg-black text-white text-center py-2 text-sm">
-        Free shipping on orders over $100 • Easy returns within 30 days
+      <div className="bg-black text-white text-center py-2 text-sm h-9 truncate px-4">
+        Free shipping on orders over $100<span className="hidden sm:inline"> • Easy returns within 30 days</span>
       </div>
       
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,7 +89,7 @@ export const Header: React.FC = () => {
             <Link 
               to="/wishlist" 
               aria-label="Wishlist"
-              className="p-2 hover:bg-gray-50 rounded-full transition-colors relative"
+              className="p-2.5 hover:bg-gray-50 rounded-full transition-colors relative"
             >
               <Heart size={20} />
               {wishlist.length > 0 && (
@@ -100,7 +102,8 @@ export const Header: React.FC = () => {
             {/* Cart */}
             <Link
               to="/cart"
-              className="p-2 hover:bg-gray-50 rounded-full transition-colors relative"
+              aria-label={cartItemsCount > 0 ? `Cart (${cartItemsCount})` : 'Cart'}
+              className="p-2.5 hover:bg-gray-50 rounded-full transition-colors relative"
             >
               <ShoppingBag size={20} />
               {cartItemsCount > 0 && (

@@ -118,7 +118,7 @@ export const ProductDetailPage: React.FC = () => {
       <SEOHead
         title={`${product.name} - Minimal Store`}
         description={product.description}
-        canonical={`https://e-commerce.netlify.app/product/${product.id}`}
+        canonical={`https://neuraweb-ecommerce.san3neb.workers.dev/product/${product.id}`}
         image={productImages[0]?.url}
         type="product"
         structuredData={structuredData}

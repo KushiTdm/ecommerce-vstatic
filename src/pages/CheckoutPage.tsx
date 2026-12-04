@@ -1,10 +1,11 @@
 // src/pages/CheckoutPage.tsx (Version sans authentification)
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Lock, CreditCard, Truck, Check } from 'lucide-react';
 import { SEOHead } from '../components/SEO/SEOHead';
 import { useStore } from '../store/useStore';
+import { livePrice, shop, syncCatalog } from '../lib/liveStock';
 
 interface ShippingInfo {
   firstName: string;
@@ -15,13 +16,6 @@ interface ShippingInfo {
   state: string;
   zipCode: string;
   country: string;
-}
-
-interface PaymentInfo {
-  cardNumber: string;
-  expiryDate: string;
-  cvv: string;
-  nameOnCard: string;
 }
 
 export const CheckoutPage: React.FC = () => {
@@ -40,23 +34,19 @@ export const CheckoutPage: React.FC = () => {
     country: 'US'
   });
   
-  const [paymentInfo, setPaymentInfo] = useState<PaymentInfo>({
-    cardNumber: '',
-    expiryDate: '',
-    cvv: '',
-    nameOnCard: ''
-  });
-  
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
+  const [error, setError] = useState('');
+  const placed = useRef(false); // évite le renvoi vers le panier quand il se vide après la commande
+  const [receipt, setReceipt] = useState<{ reference: string; total: number } | null>(null);
 
   useEffect(() => {
-    if (cart.length === 0 && !orderComplete) {
+    if (cart.length === 0 && !orderComplete && !placed.current) {
       navigate('/cart');
     }
   }, [cart, navigate, orderComplete]);
 
-  const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => sum + livePrice(item.product.id, item.product.price) * item.quantity, 0);
   const shipping = subtotal > 100 ? 0 : 10;
   const tax = subtotal * 0.08;
   const total = subtotal + shipping + tax;
@@ -66,18 +56,35 @@ export const CheckoutPage: React.FC = () => {
     setCurrentStep(2);
   };
 
-  const handlePaymentSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Paiement SIMULÉ : aucun numéro de carte n'est demandé ; la commande arrive dans l'application de gestion.
+  const pay = async (outcome: 'ok' | 'refused') => {
+    if (isProcessing) return;
     setIsProcessing(true);
-    
-    // Simulate payment processing
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsProcessing(false);
-    setOrderComplete(true);
-    clearCart();
-    setCurrentStep(3);
+    setError('');
+    try {
+      const r = await shop.order({
+        name: `${shippingInfo.firstName} ${shippingInfo.lastName}`.trim(), email: shippingInfo.email,
+        address: [shippingInfo.address, shippingInfo.zipCode, shippingInfo.city, shippingInfo.state].filter(Boolean).join(', '),
+        lines: cart.map((i) => ({ item: i.product.id, qty: i.quantity, variant: i.variant?.value })),
+        payment: outcome, locale: 'en',
+      });
+      placed.current = true;
+      setReceipt(r);
+      setOrderComplete(true);
+      clearCart();
+      setCurrentStep(3);
+      window.scrollTo(0, 0);
+      syncCatalog().catch(() => {});
+    } catch (ex) {
+      const code = (ex as { code?: string }).code;
+      setError(code === 'payment_refused' ? 'Payment refused (simulation). Your cart is kept, you can try again.'
+        : code === 'order_stock' ? 'Stock has changed: one item is no longer available in that quantity. Please adjust your cart.'
+        : code === 'rate_limited' ? 'Too many orders. Please try again later.' : 'Could not place the order. Please try again.');
+    } finally {
+      setIsProcessing(false);
+    }
   };
+  const handlePaymentSubmit = (e: React.FormEvent) => { e.preventDefault(); void pay('ok'); };
 
   const steps = [
     { number: 1, title: 'Shipping', icon: Truck },
@@ -105,15 +112,19 @@ export const CheckoutPage: React.FC = () => {
             
             <h1 className="text-3xl font-bold text-black mb-4">Order Complete!</h1>
             <p className="text-gray-600 mb-8">
-              Thank you for your purchase. Your order has been successfully placed and you'll receive a confirmation email shortly.
+              Your simulated payment went through and the order reached the staff app.
             </p>
             
             <div className="bg-gray-50 p-6 rounded-lg mb-8">
               <h2 className="font-semibold text-black mb-4">Order Summary</h2>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span>Order Total:</span>
-                  <span className="font-semibold">${total.toFixed(2)}</span>
+                  <span>Reference:</span>
+                  <span className="font-semibold">{receipt?.reference}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Order Total (simulated payment):</span>
+                  <span className="font-semibold">${Number(receipt?.total ?? 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Estimated Delivery:</span>
@@ -287,54 +298,14 @@ export const CheckoutPage: React.FC = () => {
                 </div>
                 
                 <form onSubmit={handlePaymentSubmit} className="space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Card Number</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="1234 5678 9012 3456"
-                      value={paymentInfo.cardNumber}
-                      onChange={(e) => setPaymentInfo({...paymentInfo, cardNumber: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black"
-                    />
+                  <div className="border border-dashed border-gray-300 rounded p-5 text-sm text-gray-600">
+                    <strong className="text-black">Simulated payment.</strong> No card is requested and nothing is charged. NeuraWeb demo: do not enter real data; everything is erased within an hour.
                   </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Expiry Date</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="MM/YY"
-                        value={paymentInfo.expiryDate}
-                        onChange={(e) => setPaymentInfo({...paymentInfo, expiryDate: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">CVV</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="123"
-                        value={paymentInfo.cvv}
-                        onChange={(e) => setPaymentInfo({...paymentInfo, cvv: e.target.value})}
-                        className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black"
-                      />
-                    </div>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Name on Card</label>
-                    <input
-                      type="text"
-                      required
-                      value={paymentInfo.nameOnCard}
-                      onChange={(e) => setPaymentInfo({...paymentInfo, nameOnCard: e.target.value})}
-                      className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-black"
-                    />
-                  </div>
-                  
+                  {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+                  <button type="button" disabled={isProcessing} onClick={() => void pay('refused')} className="text-sm underline text-gray-600">
+                    Simulate a refused payment
+                  </button>
+
                   <div className="flex space-x-4">
                     <button
                       type="button"
@@ -348,7 +319,7 @@ export const CheckoutPage: React.FC = () => {
                       disabled={isProcessing}
                       className="flex-1 bg-black text-white py-3 font-medium hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {isProcessing ? 'Processing...' : 'Complete Order'}
+                      {isProcessing ? 'Processing...' : 'Pay (simulation)'}
                     </button>
                   </div>
                 </form>
@@ -377,7 +348,7 @@ export const CheckoutPage: React.FC = () => {
                       <p className="text-sm font-medium text-black truncate">{item.product.name}</p>
                       <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
                     </div>
-                    <p className="text-sm font-medium">${(item.product.price * item.quantity).toFixed(2)}</p>
+                    <p className="text-sm font-medium">${(livePrice(item.product.id, item.product.price) * item.quantity).toFixed(2)}</p>
                   </div>
                 ))}
               </div>

@@ -217,7 +217,7 @@ export const staticProducts: StaticProduct[] = [
         id: 'rev-2',
         userId: 'user-2',
         userName: 'Michael Chen',
-        rating: 5,
+        rating: 4,
         title: 'Stunning design',
         comment: 'Beautiful watch that goes with everything. Great quality for the price.',
         verifiedPurchase: true,

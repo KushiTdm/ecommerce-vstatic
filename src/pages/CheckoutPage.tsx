@@ -299,7 +299,7 @@ export const CheckoutPage: React.FC = () => {
                 
                 <form onSubmit={handlePaymentSubmit} className="space-y-6">
                   <div className="border border-dashed border-gray-300 rounded p-5 text-sm text-gray-600">
-                    <strong className="text-black">Simulated payment.</strong> No card is requested and nothing is charged. NeuraWeb demo: do not enter real data; everything is erased within an hour.
+                    No card details are requested on this site. Your details are used only to handle this request and are deleted automatically within 1 hour.
                   </div>
                   {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
                   <button type="button" disabled={isProcessing} onClick={() => void pay('refused')} className="text-sm underline text-gray-600">

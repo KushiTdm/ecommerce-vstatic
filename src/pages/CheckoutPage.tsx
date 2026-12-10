@@ -38,7 +38,11 @@ export const CheckoutPage: React.FC = () => {
   const [orderComplete, setOrderComplete] = useState(false);
   const [error, setError] = useState('');
   const placed = useRef(false); // évite le renvoi vers le panier quand il se vide après la commande
-  const [receipt, setReceipt] = useState<{ reference: string; total: number } | null>(null);
+  const [receipt, setReceipt] = useState<{
+    reference: string; total: number;
+    // Webhook au format Stripe simulé par le serveur : signé, vérifié, journalisé (onglet Paiements de l'app)
+    webhook?: { event_id: string; type: string; http_status: number; verdict: string; payment_intent: string };
+  } | null>(null);
 
   useEffect(() => {
     if (cart.length === 0 && !orderComplete && !placed.current) {
@@ -132,6 +136,29 @@ export const CheckoutPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            {receipt?.webhook && (
+              <div className="text-left border border-gray-200 rounded-lg p-5 mb-8">
+                <h2 className="font-semibold text-black mb-1">Payment confirmation (webhook)</h2>
+                <p className="text-xs text-gray-500 mb-4">
+                  The payment provider notified the shop in Stripe format. The signature was checked before the order was marked paid. Simulation, no Stripe account involved.
+                </p>
+                <p className="font-mono text-xs text-black bg-gray-50 rounded px-2 py-1.5 mb-3 break-all">{receipt.webhook.type}</p>
+                <ol className="space-y-2 text-sm">
+                  {[
+                    ['Stripe-Signature (HMAC-SHA256)', receipt.webhook.http_status === 200 ? 'verified' : 'rejected'],
+                    ['Shop response', `HTTP ${receipt.webhook.http_status}`],
+                    ['Order status', receipt.webhook.verdict === 'accepte' ? 'paid' : receipt.webhook.verdict],
+                  ].map(([k, v]) => (
+                    <li key={k} className="flex justify-between items-start gap-3">
+                      <span className="flex items-start gap-2 text-gray-600 min-w-0"><Check size={14} className="text-green-600 shrink-0 mt-0.5" />{k}</span>
+                      <span className="font-mono text-xs text-black whitespace-nowrap mt-0.5">{v}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="font-mono text-[11px] text-gray-400 mt-3 break-all">{receipt.webhook.event_id}</p>
+              </div>
+            )}
             
             <button
               onClick={() => navigate('/products')}
